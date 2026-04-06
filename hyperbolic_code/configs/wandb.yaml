@@ -1,0 +1,103 @@
+# WandB Configuration for Hyperbolic Video-Text Retrieval
+# ========================================================
+#
+# To use this configuration:
+# 1. Copy this file to wandb_local.yaml (gitignored)
+# 2. Fill in your API key and customize settings
+# 3. Reference with: --wandb_config configs/wandb_local.yaml
+#
+# Alternatively, set the WANDB_API_KEY environment variable:
+#   export WANDB_API_KEY=your_api_key
+
+# API Authentication
+# ------------------
+# Leave empty to use WANDB_API_KEY environment variable
+api_key: ""
+
+# Entity (username or team name)
+# Leave empty to use default entity from wandb login
+entity: ""
+
+# Project Configuration
+# ---------------------
+project: hyperbolic-retrieval
+run_name: null  # Auto-generated if null (format: {model}_{timestamp})
+
+# Run Settings
+# ------------
+# Tags for filtering runs in the WandB dashboard
+tags:
+  - hyperbolic
+  - video-text
+  - retrieval
+
+# Notes to add to the run
+notes: ""
+
+# Run group for organizing related experiments
+group: null
+
+# Job type (e.g., "training", "evaluation", "sweep")
+job_type: training
+
+# Logging Settings
+# ----------------
+# Whether to save code to WandB
+save_code: true
+
+# Log frequency (number of batches between logs)
+log_freq: 10
+
+# Whether to log model gradients and parameters
+log_gradients: false
+log_parameters: false
+
+# Watch model for gradient/parameter logging
+# Options: "gradients", "parameters", "all", null
+watch: null
+
+# Artifact Settings
+# -----------------
+# Whether to save model checkpoints as artifacts
+save_artifacts: true
+
+# Artifact types to save
+artifact_types:
+  - model
+  - config
+
+# Offline Mode
+# ------------
+# Set to true to log locally and sync later with `wandb sync`
+offline: false
+
+# Silent Mode
+# -----------
+# Set to true to disable WandB print statements
+silent: false
+
+# Resume Settings
+# ---------------
+# Resume behavior when run_id already exists
+# Options: "allow", "must", "never", "auto"
+resume: allow
+
+# Sweep Configuration (for hyperparameter tuning)
+# -----------------------------------------------
+sweep:
+  enabled: false
+  method: bayes  # Options: grid, random, bayes
+  metric:
+    name: val/v2t_R@1
+    goal: maximize
+  parameters:
+    learning_rate:
+      distribution: log_uniform_values
+      min: 1e-6
+      max: 1e-3
+    curv_init:
+      values: [0.5, 1.0, 2.0]
+    entail_weight_cf:
+      distribution: uniform
+      min: 0.1
+      max: 0.5

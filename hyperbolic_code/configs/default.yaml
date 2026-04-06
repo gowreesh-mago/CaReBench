@@ -1,0 +1,54 @@
+# Default configuration for hyperbolic video-text retrieval training
+# ===================================================================
+
+# Model Architecture
+model:
+  input_dim: 3584          # Qwen2-VL-7B hidden dimension
+  hidden_dim: 2048         # MLP hidden dimension
+  embed_dim: 512           # Hyperbolic embedding dimension
+  curv_init: 1.0           # Initial curvature value
+  learn_curv: true         # Whether to learn curvature
+  dropout: 0.1             # Dropout in projection heads
+
+# Loss Weights
+loss:
+  contrastive_weight: 1.0
+  entail_weight_coarse_fine: 0.2
+  entail_weight_fine_video: 0.2
+  entail_weight_coarse_video: 0.1
+  min_radius: 0.1          # Minimum radius for entailment cones
+
+# Training
+training:
+  num_epochs: 10
+  batch_size: 8
+  learning_rate: 5.0e-5
+  weight_decay: 0.2
+  warmup_ratio: 0.1
+  amp: true                # Mixed precision training
+  num_workers: 4
+  gradient_accumulation_steps: 1
+
+# Logging and Checkpointing
+logging:
+  log_interval: 10         # Steps between logging
+  save_interval: 500       # Steps between checkpoint saves
+  eval_interval: 1000      # Steps between validation
+  keep_checkpoints: 3      # Number of recent checkpoints to keep
+
+# Data
+data:
+  num_frames: 32
+  max_samples: null        # null for full dataset, int for subset
+  trim30: false            # Trim videos to 30 seconds
+
+# WandB
+wandb:
+  project: hyperbolic-retrieval
+  run_name: null           # Auto-generated if null
+
+# Evaluation
+eval:
+  ks: [1, 5, 10]           # K values for Recall@K
+  use_distance: false      # Use inner product (recommended)
+  best_metric_key: v2t_R@1 # Metric for best model selection

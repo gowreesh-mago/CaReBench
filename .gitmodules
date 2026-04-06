@@ -1,0 +1,3 @@
+[submodule "meru"]
+	path = meru
+	url = https://github.com/facebookresearch/meru.git

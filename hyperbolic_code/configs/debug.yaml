@@ -1,0 +1,55 @@
+# Debug configuration for quick testing
+# =====================================
+# Inherits from default, overrides for fast iteration
+
+# Model Architecture (smaller for testing)
+model:
+  input_dim: 3584          # Keep same as real model
+  hidden_dim: 512          # Smaller hidden dim
+  embed_dim: 128           # Smaller embedding dim
+  curv_init: 1.0
+  learn_curv: true
+  dropout: 0.1
+
+# Loss Weights
+loss:
+  contrastive_weight: 1.0
+  entail_weight_coarse_fine: 0.2
+  entail_weight_fine_video: 0.2
+  entail_weight_coarse_video: 0.1
+  min_radius: 0.1
+
+# Training (minimal for testing)
+training:
+  num_epochs: 2
+  batch_size: 2
+  learning_rate: 1.0e-4
+  weight_decay: 0.2
+  warmup_ratio: 0.1
+  amp: true
+  num_workers: 0           # Single worker for debugging
+  gradient_accumulation_steps: 1
+
+# Logging (frequent for debugging)
+logging:
+  log_interval: 1
+  save_interval: 10
+  eval_interval: 20
+  keep_checkpoints: 2
+
+# Data (small subset for testing)
+data:
+  num_frames: 8            # Fewer frames
+  max_samples: 50          # Small sample
+  trim30: false
+
+# WandB
+wandb:
+  project: hyperbolic-retrieval-debug
+  run_name: debug_run
+
+# Evaluation
+eval:
+  ks: [1, 5, 10]
+  use_distance: false
+  best_metric_key: v2t_R@1
